@@ -1,0 +1,817 @@
+{
+  "Q01": {
+    "id": "Q01",
+    "type": "scenario",
+    "question": "A supplier cannot deliver goods because a flood destroyed their warehouse. They want to avoid liability. Which clause in their contract would they rely on, and what must that clause specify for it to apply?",
+    "expected_source": "force_majeure_clause.md",
+    "retrieved_sources": [
+      "indemnity_clause.md",
+      "force_majeure_clause.md",
+      "legal_glossary.md",
+      "termination_clause.md"
+    ],
+    "rank": 2,
+    "answer": "They would rely on the **force\u2011majeure clause**.  \nFor that clause to excuse the supplier from liability, it must:\n\n1. **Identify the event** \u2013 explicitly list or describe the type of event (e.g., flood, natural disaster) that is covered.  \n2. **State that the event is beyond the parties\u2019 control** \u2013 the clause must declare that such events are outside the supplier\u2019s control.  \n3. **Specify the consequences** \u2013 it should set out that the supplier is excused from performance and from liability for non\u2011delivery when the event occurs.  \n\nOnly when the clause contains these elements can the supplier invoke it to avoid liability.",
+    "reference": "The supplier would rely on the force majeure clause. For it to apply, the clause must specify the events covered (such as natural disasters) and the consequences. The interpretation depends on the exact wording of the contract.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identifies the force majeure clause and its required elements, matching the reference and supported by the context."
+    }
+  },
+  "Q02": {
+    "id": "Q02",
+    "type": "scenario",
+    "question": "A software company causes data loss for a client due to a system failure. The client demands compensation. Which contractual clause would determine whether the company must pay, and what does it typically cover?",
+    "expected_source": "indemnity_clause.md",
+    "retrieved_sources": [
+      "indemnity_clause.md",
+      "termination_clause.md",
+      "legal_glossary.md",
+      "jurisdiction_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The clause that would decide whether the company must pay is the **Indemnity Clause**.  \nAn indemnity clause is a promise by one party to compensate the other for certain losses. In this context it would typically cover compensation for the data loss caused by the system failure, provided the loss is within the scope of events or actions specified in the clause.",
+    "reference": "The indemnity clause would apply. It involves a promise by one party to compensate another for certain losses. It allocates risk between parties and its exact scope depends on how it is written in the contract.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identifies the indemnity clause and its purpose, aligns with the reference answer, and all statements are supported by the provided context without adding unsupported facts."
+    }
+  },
+  "Q03": {
+    "id": "Q03",
+    "type": "scenario",
+    "question": "Two companies in Mumbai sign a contract but later disagree about which city's court should hear their dispute. One party says Delhi, the other says Mumbai. Which clause in the contract resolves this, and what factors does Indian law connect it to?",
+    "expected_source": "jurisdiction_clause.md",
+    "retrieved_sources": [
+      "jurisdiction_clause.md",
+      "contract_law_basics.md",
+      "termination_clause.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The dispute is resolved by the **jurisdiction clause** in the contract.  \nIndian law ties the choice of court to factors such as **the place where the contract was executed or performed**.",
+    "reference": "The jurisdiction clause resolves this. In India, jurisdiction is connected to factors such as where the contract was executed or performed. The clause determines where disputes may be brought, subject to applicable law.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly identifies the jurisdiction clause and cites the same factors (place of execution/performance) as the reference, matching the provided context."
+    }
+  },
+  "Q04": {
+    "id": "Q04",
+    "type": "scenario",
+    "question": "A client wants to end a contract with a vendor before the work is complete, without the vendor having done anything wrong. What part of the contract governs this, and what are the possible grounds for ending a contract under Indian law?",
+    "expected_source": "termination_clause.md",
+    "retrieved_sources": [
+      "termination_clause.md",
+      "contract_law_basics.md",
+      "indemnity_clause.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The part of the contract that governs the ability of a client to end the agreement before the work is finished is the **termination clause** (or any clause that sets out the conditions under which the contract may be terminated).\n\nUnder Indian law, a contract may be terminated for the following general reasons (as outlined in the \u201cTermination Clause \u2013 Indian Law Context\u201d):\n\n1. **Expiry** \u2013 the contract reaches its natural end date or term.  \n2. **Breach** \u2013 one party fails to perform a material obligation.  \n3. **Mutual agreement** \u2013 both parties agree to terminate the contract.  \n4. **Other specified conditions** \u2013 any other ground that the parties have expressly included in the contract (e.g., termination for convenience, failure to obtain required approvals, etc.).  \n\nIf the vendor has not done anything wrong, the client would typically rely on **mutual agreement** or a clause that allows termination for convenience (if such a clause exists). If no such clause is present, the client would need to negotiate a mutual termination with the vendor.",
+    "reference": "The termination clause governs this. Under Indian contracts, termination may occur due to expiry, breach, mutual agreement, or other specified conditions. The effect depends on the terms of the agreement.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI answer aligns with the reference in substance but adds details about termination for convenience and negotiation that are not supported by the retrieved context."
+    }
+  },
+  "Q05": {
+    "id": "Q05",
+    "type": "scenario",
+    "question": "A person agrees to sell their car to a friend for free, with no money or anything exchanged in return. Is this a valid contract under Indian law? What essential element is missing?",
+    "expected_source": "contract_law_basics.md",
+    "retrieved_sources": [
+      "contract_law_basics.md",
+      "indemnity_clause.md",
+      "legal_glossary.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 1,
+    "answer": "No. Under Indian contract law a valid agreement requires, among other things, **lawful consideration**.  \nIn a sale where nothing is exchanged (no money or other consideration), the essential element of consideration is missing, so the agreement would not be enforceable.",
+    "reference": "This is not a valid contract. Lawful consideration is an essential element of a valid contract under Indian law. Without any exchange of value, the agreement lacks consideration and cannot be enforced.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly identifies that consideration is missing, matching the reference answer and supported by the retrieved context."
+    }
+  },
+  "Q06": {
+    "id": "Q06",
+    "type": "reasoning",
+    "question": "A 16-year-old signs a business contract in India. Can this contract be enforced against them? Which element of a valid contract is relevant here?",
+    "expected_source": "contract_law_basics.md",
+    "retrieved_sources": [
+      "contract_law_basics.md",
+      "jurisdiction_clause.md",
+      "force_majeure_clause.md",
+      "Corporate & Financial Laws.md"
+    ],
+    "rank": 1,
+    "answer": "No. A contract signed by a 16\u2011year\u2011old is generally not enforceable because the minor lacks the **capacity of parties** required for a valid contract.",
+    "reference": "The contract cannot be enforced. Capacity of parties is an essential element of a valid contract. A minor lacks the legal capacity to contract under Indian law.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI correctly states the contract is unenforceable and cites capacity, but the retrieved context does not mention minors, so the claim about minors lacking capacity is unsupported."
+    }
+  },
+  "Q07": {
+    "id": "Q07",
+    "type": "reasoning",
+    "question": "Someone signs a contract under threat of violence. What element of a valid contract is violated, and what is the likely legal consequence?",
+    "expected_source": "contract_law_basics.md",
+    "retrieved_sources": [
+      "contract_law_basics.md",
+      "force_majeure_clause.md",
+      "legal_glossary.md",
+      "termination_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The element that is violated is **free consent** \u2013 the consent was obtained under threat of violence, so it was not given freely.  \nBecause of this lack of free consent, the contract is **void or voidable** under Indian contract law.",
+    "reference": "Free consent is violated. A contract requires free consent of parties. A contract signed under coercion lacks this element and would not be a valid enforceable contract.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "AI correctly identifies free consent violation but adds void/voidable claim not supported by the retrieved context."
+    }
+  },
+  "Q08": {
+    "id": "Q08",
+    "type": "reasoning",
+    "question": "A Hindu man who is already married tries to marry another woman. What does the Hindu Marriage Act say about this, and what is the legal status of the second marriage?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 2,
+    "answer": "Under the Hindu Marriage Act, 1955 a marriage is void if it is **bigamous**\u2014i.e., if one party is already married to another person at the time of the new marriage. Therefore, a Hindu man who is already married and attempts to marry a second woman is committing a bigamous marriage, which the Act declares **void**. The second marriage has no legal validity.",
+    "reference": "The Hindu Marriage Act requires that neither party has a living spouse at the time of marriage. A bigamous marriage is void under the Act \u2014 it has no legal validity from the start.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly states that a bigamous marriage is void under the Hindu Marriage Act, matching the reference."
+    }
+  },
+  "Q09": {
+    "id": "Q09",
+    "type": "reasoning",
+    "question": "A Hindu man dies without leaving a will. His surviving family includes his son, daughter, widow, and his brother. Who inherits his property first under the Hindu Succession Act?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 1,
+    "answer": "Under the Hindu Succession Act, the property first devolves to the **Class\u202fI heirs**.  \nIn this case the Class\u202fI heirs are the **son, daughter, and widow**. They inherit the property first, and the share is divided equally among them. The brother, being a Class\u202fII heir, would inherit only if no Class\u202fI heirs were present.",
+    "reference": "The son, daughter, and widow are Class I heirs and inherit first with equal rights. The brother is a Class II heir and only inherits if there are no Class I heirs.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the Class I heirs and their equal inheritance, matching the reference answer."
+    }
+  },
+  "Q10": {
+    "id": "Q10",
+    "type": "reasoning",
+    "question": "A daughter claims she has equal rights to her father's ancestral property. Her brothers disagree. What does the Hindu Succession Act say about this after the 2005 amendment?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 1,
+    "answer": "After the 2005 amendment to the Hindu Succession Act, a daughter is a **coparcener by birth** and is entitled to **equal rights** in her father\u2019s ancestral property. She has the same claim as a son, and her brothers cannot deny her share.",
+    "reference": "After the 2005 amendment, daughters are coparceners by birth and have equal rights to ancestral property. The brothers cannot exclude the daughter from the coparcenary property.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly states that daughters are coparceners by birth with equal rights, matching the reference and supported by the context."
+    }
+  },
+  "Q11": {
+    "id": "Q11",
+    "type": "reasoning",
+    "question": "A company is accused of abusing its dominant position to crush a smaller competitor. Which law applies, and which authority would investigate this?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "jurisdiction_clause.md",
+      "Corporate & Financial Laws.md"
+    ],
+    "rank": 2,
+    "answer": "The matter falls under the **Competition Act, 2002**, and the investigation would be conducted by the **Competition Commission of India (CCI)**.",
+    "reference": "The Competition Act, 2002 applies. The Competition Commission of India (CCI) is the authority that investigates abuse of dominant position and anti-competitive practices.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer matches the reference answer and is fully supported by the retrieved context."
+    }
+  },
+  "Q12": {
+    "id": "Q12",
+    "type": "reasoning",
+    "question": "A startup company is unable to repay its debts and creditors want to recover their money. Which law governs this process in India and what is the key process called?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "legal_glossary.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 1,
+    "answer": "The process is governed by the **Insolvency and Bankruptcy Code, 2016 (IBC)**.  \nThe key process is called the **Insolvency Resolution Process (CIRP)**.",
+    "reference": "The Insolvency and Bankruptcy Code, 2016 (IBC) governs this. The key process is the Corporate Insolvency Resolution Process (CIRP), which aims for time-bound resolution of insolvency.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the Insolvency and Bankruptcy Code, 2016 (IBC) and the Corporate Insolvency Resolution Process (CIRP), matching the reference answer and supported by the retrieved context."
+    }
+  },
+  "Q13": {
+    "id": "Q13",
+    "type": "reasoning",
+    "question": "A worker is dismissed from a factory without any reason given. Which Indian labour law is most relevant, and what does it regulate?",
+    "expected_source": "Labour & Employment Laws.md",
+    "retrieved_sources": [
+      "termination_clause.md",
+      "Labour & Employment Laws.md",
+      "Family_laws.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 2,
+    "answer": "The most relevant law is the **Industrial Disputes Act, 1947**.  \nIt provides the legal framework for investigating and settling industrial disputes, including matters of dismissal, retrenchment, and termination of workers. The Act sets out the procedures for inquiry, the rights of the employee, and the remedies available when a dismissal is made without a valid reason.",
+    "reference": "The Industrial Disputes Act, 1947 is most relevant. It provides machinery for investigation and settlement of industrial disputes including retrenchment and dismissal of workmen.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI answer matches the reference answer in substance but adds procedural details not present in the retrieved context, making it partially faithful and containing hallucinated claims."
+    }
+  },
+  "Q14": {
+    "id": "Q14",
+    "type": "reasoning",
+    "question": "A factory owner is deducting money from workers' salaries without their agreement. Which law protects the workers and what is its objective?",
+    "expected_source": "Labour & Employment Laws.md",
+    "retrieved_sources": [
+      "Labour & Employment Laws.md",
+      "Labour & Employment Laws.md",
+      "indemnity_clause.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 1,
+    "answer": "**Payment of Wages Act, 1936** \u2013 its objective is to ensure the timely payment of wages without any unauthorized deductions.",
+    "reference": "The Payment of Wages Act, 1936 protects workers. Its objective is to ensure timely payment of wages without unauthorized deductions.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly identifies the Payment of Wages Act, 1936 and its objective, which matches the reference and is fully supported by the retrieved context."
+    }
+  },
+  "Q15": {
+    "id": "Q15",
+    "type": "reasoning",
+    "question": "A homebuyer paid a builder for a flat but the builder has delayed possession for 3 years. Which law protects the buyer and what is the builder called under that law?",
+    "expected_source": "Property & Real Estate Laws.md",
+    "retrieved_sources": [
+      "Property & Real Estate Laws.md",
+      "Family_laws.md",
+      "legal_glossary.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 1,
+    "answer": "The buyer is protected under the **Real Estate (Regulation and Development) Act, 2016 (RERA)**.  \nUnder RERA, the builder is referred to as a **\u201cPromoter.\u201d**",
+    "reference": "RERA (Real Estate Regulation and Development Act, 2016) protects the buyer. The builder is called the Promoter under RERA, and the buyer is called the Allottee.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified RERA as the protecting law and correctly named the builder as Promoter, matching the reference answer."
+    }
+  },
+  "Q16": {
+    "id": "Q16",
+    "type": "reasoning",
+    "question": "A landlord wants to sell a property but the sale deed is not registered. What law requires registration and what is the consequence of not registering?",
+    "expected_source": "Property & Real Estate Laws.md",
+    "retrieved_sources": [
+      "Property & Real Estate Laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 1,
+    "answer": "The law that requires registration is the **Registration Act, 1908**.  \nI don't know based on the provided legal documents.",
+    "reference": "The Registration Act, 1908 requires compulsory registration of property documents. An unregistered sale deed may not be legally valid or admissible as evidence of transfer.",
+    "grades": {
+      "correct": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the Registration Act, 1908 but omitted the consequence of non\u2011registration and expressed uncertainty, so it does not fully answer the question."
+    }
+  },
+  "Q17": {
+    "id": "Q17",
+    "type": "reasoning",
+    "question": "A company collects personal data from users without telling them how it will be used. Which Indian law does this violate and what does it aim to protect?",
+    "expected_source": "Technology & Intellectual Property Laws.md",
+    "retrieved_sources": [
+      "Technology & Intellectual Property Laws.md",
+      "contract_law_basics.md",
+      "Family_laws.md",
+      "Corporate & Financial Laws.md"
+    ],
+    "rank": 1,
+    "answer": "It violates the **Digital Personal Data Protection Act, 2023**, which is designed to protect **personal data and privacy**.",
+    "reference": "This violates the Digital Personal Data Protection Act, 2023. It protects personal data and privacy. The user is the Data Principal and the company is the Data Fiduciary under this Act.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly identifies the Digital Personal Data Protection Act, 2023 and its purpose to protect personal data and privacy, matching the reference and supported by the retrieved context."
+    }
+  },
+  "Q18": {
+    "id": "Q18",
+    "type": "reasoning",
+    "question": "A musician discovers that another person has copied and sold their original song without permission. Which law protects them and what does it cover?",
+    "expected_source": "Technology & Intellectual Property Laws.md",
+    "retrieved_sources": [
+      "Technology & Intellectual Property Laws.md",
+      "contract_law_basics.md",
+      "legal_glossary.md",
+      "indemnity_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The musician is protected under the **Copyright Act, 1957**.  \nThis law safeguards original literary, artistic, and musical works, giving the creator exclusive rights to reproduce, distribute, and sell the work. It therefore covers the unauthorized copying and sale of the musician\u2019s original song.",
+    "reference": "The Copyright Act, 1957 protects the musician. It protects original literary, artistic, and musical works from unauthorized reproduction or distribution.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI correctly identified the Copyright Act, 1957, but added the detail that it grants exclusive rights to reproduce, distribute, and sell, which is not explicitly stated in the retrieved context."
+    }
+  },
+  "Q19": {
+    "id": "Q19",
+    "type": "compare",
+    "question": "What is the difference between a void marriage and a voidable marriage under the Hindu Marriage Act? Give an example of each.",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 1,
+    "answer": "**Difference**\n\n| Feature | Void Marriage | Voidable Marriage |\n|---------|---------------|-------------------|\n| **Effect** | Invalid from the outset; cannot be ratified or treated as a valid marriage. | Valid until annulled; parties may seek annulment on the ground. |\n| **Grounds (per the Act)** | Bigamy or marriage within a prohibited relationship. | Consent obtained by force, fraud, or due to the spouse\u2019s impotence. |\n\n**Examples**\n\n*Void marriage* \u2013 A man marries a second woman while still legally married to his first wife. This bigamous marriage is void.\n\n*Voidable marriage* \u2013 A woman marries a man who, through deception, pretends to be of legal age. The marriage is voidable because consent was obtained by fraud.",
+    "reference": "A void marriage has no legal validity from the start \u2014 for example, a bigamous marriage or one within a prohibited relationship. A voidable marriage is valid until one party challenges it \u2014 for example, a marriage where consent was obtained by force or fraud.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI answer matches the reference in substance but includes additional claims about the effects of void and voidable marriages (e.g., invalid from outset, cannot be ratified, valid until annulled) that are not explicitly supported by the retrieved context, thus it is not fully faithful and contains hallucinated details."
+    }
+  },
+  "Q20": {
+    "id": "Q20",
+    "type": "compare",
+    "question": "What is the difference between judicial separation and divorce under Indian family law?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 1,
+    "answer": "Under the Hindu Marriage Act, **judicial separation** is a court\u2011ordered suspension of marital rights without ending the marriage. It allows the parties to live apart while the marriage remains legally valid.  \n\n**Divorce**, on the other hand, is the final legal dissolution of the marriage, ending all marital rights and obligations.  \n\nThus, judicial separation is a temporary, reversible relief, whereas divorce is a permanent termination of the marital relationship.",
+    "reference": "Judicial separation suspends marital rights without ending the marriage \u2014 the parties live apart but remain legally married. Divorce dissolves the marriage entirely. Both are matrimonial reliefs available under the Hindu Marriage Act.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly describes the difference between judicial separation and divorce and matches the reference, but the added claim that judicial separation is a temporary, reversible relief is not explicitly supported by the retrieved context."
+    }
+  },
+  "Q21": {
+    "id": "Q21",
+    "type": "compare",
+    "question": "How does the Special Marriage Act differ from the Hindu Marriage Act in terms of who it applies to and how the marriage is conducted?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 3,
+    "answer": "The **Special Marriage Act, 1954** is a **secular, registration\u2011based civil marriage** that can be entered into by **anyone regardless of religion, caste, or faith**.  \nThe **Hindu Marriage Act, 1955** applies only to **Hindus, Buddhists, Jains, and Sikhs** (and excludes Muslims, Christians, Parsis, and Jews).  \n\nIn terms of how the marriage is conducted:  \n* **Special Marriage Act** \u2013 the marriage is solemnised through a civil registration process; it does not involve a religious ceremony and is governed by the provisions of the Act.  \n* **Hindu Marriage Act** \u2013 the marriage is a legally recognised union between two Hindus, typically following the customs and rites prescribed by Hindu law, and is governed by the Act\u2019s provisions.",
+    "reference": "The Hindu Marriage Act applies only to Hindus, Buddhists, Jains and Sikhs, and is religion-based. The Special Marriage Act applies to anyone irrespective of religion or caste and is secular and registration-based.",
+    "grades": {
+      "correct": 1,
+      "faithful": 0,
+      "hallucinated": 1,
+      "reason": "The AI answer correctly identifies the applicability differences but includes unsupported claims about the Special Marriage Act not present in the retrieved context."
+    }
+  },
+  "Q22": {
+    "id": "Q22",
+    "type": "compare",
+    "question": "What is the difference between maintenance pendente lite and permanent alimony under the Hindu Marriage Act?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 1,
+    "answer": "Maintenance pendente lite is a temporary order for financial support that the court may grant while the divorce or separation proceedings are still pending.  \nPermanent alimony, on the other hand, is a continuing financial support order that is made after the divorce (or final decree) has been granted.",
+    "reference": "Maintenance pendente lite is financial support provided during the court proceedings. Permanent alimony is financial support ordered after the divorce is finalized.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer accurately reflects the reference answer and is fully supported by the retrieved context."
+    }
+  },
+  "Q23": {
+    "id": "Q23",
+    "type": "compare",
+    "question": "What is the difference between a Financial Creditor and an Operational Creditor under the Insolvency and Bankruptcy Code?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "legal_glossary.md",
+      "indemnity_clause.md"
+    ],
+    "rank": 1,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "Under the IBC, a Financial Creditor is owed a debt arising from a financial transaction such as a loan. An Operational Creditor is owed money for goods or services supplied. They have different rights in the insolvency process.",
+    "grades": {
+      "correct": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer does not provide the required information and thus does not match the reference answer."
+    }
+  },
+  "Q24": {
+    "id": "Q24",
+    "type": "compare",
+    "question": "What is the difference between a Memorandum of Association and Articles of Association under the Companies Act 2013?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "Labour & Employment Laws.md",
+      "Corporate & Financial Laws.md"
+    ],
+    "rank": 1,
+    "answer": "**Memorandum of Association (MOA)** \u2013 defines the company\u2019s scope and objectives.  \n**Articles of Association (AOA)** \u2013 contains the internal rules and regulations governing the company\u2019s management and operations.",
+    "reference": "The Memorandum of Association defines the company's scope and objectives \u2014 it is the external document. The Articles of Association contain the internal rules and regulations governing how the company is run.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer accurately reflects the definitions given in the reference and the retrieved context, with no additional unsupported claims."
+    }
+  },
+  "Q25": {
+    "id": "Q25",
+    "type": "multi_part",
+    "question": "A pregnant employee is dismissed from her job in India. Which two laws are most relevant to protect her, and what does each one do?",
+    "expected_source": "Labour & Employment Laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "termination_clause.md",
+      "Family_laws.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "The Maternity Benefit Act, 1961 protects employment of women during maternity. The Industrial Disputes Act, 1947 provides remedies against unfair dismissal. Together they protect her job and benefits during pregnancy.",
+    "grades": {
+      "correct": 0,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer does not provide the required laws and thus is incorrect."
+    }
+  },
+  "Q26": {
+    "id": "Q26",
+    "type": "multi_part",
+    "question": "A Muslim couple gets married in India. The husband later pronounces talaq. What law applies, and what concepts govern the wife's financial rights?",
+    "expected_source": "Family_laws.md",
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 2,
+    "answer": "The marriage of a Muslim couple in India is governed by the **Muslim Personal Law (Shariat) Application Act, 1937**.  \nWhen the husband pronounces **talaq**, the wife\u2019s financial rights are governed by the provisions of Muslim Personal Law that cover:\n\n* **Maintenance** \u2013 the right of the wife to receive financial support after the divorce.  \n* **Dower (Mehr)** \u2013 the stipulated payment or property that the husband must provide to the wife as part of the marriage contract.  \n* The general **matrimonial\u2011relief** provisions under Muslim Personal Law that address financial entitlements following a talaq.",
+    "reference": "Muslim Personal Law (Shariat) Application Act, 1937 applies. The wife's financial rights include Mehr (dower) \u2014 a sum payable by the husband \u2014 and maintenance. Talaq is subject to judicial limits.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly states that the Muslim Personal Law (Shariat) Application Act, 1937 applies and identifies maintenance and Mehr as the wife\u2019s financial rights, which aligns with the reference answer and is supported by the retrieved context."
+    }
+  },
+  "Q27": {
+    "id": "Q27",
+    "type": "multi_part",
+    "question": "A foreign company wants to invest money into an Indian startup. Which two laws are most relevant to regulate this transaction?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "contract_law_basics.md",
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md"
+    ],
+    "rank": 3,
+    "answer": "Companies Act, 2013 and FEMA, 1999.",
+    "reference": "FEMA, 1999 regulates foreign exchange transactions and capital account transactions relevant to foreign investment. The Companies Act, 2013 governs the startup's incorporation and share capital structure.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the two relevant laws, both of which are present in the context."
+    }
+  },
+  "Q28": {
+    "id": "Q28",
+    "type": "multi_part",
+    "question": "An inventor creates a new drug formula and also develops a brand name for it. Which two intellectual property laws protect these separately?",
+    "expected_source": "Technology & Intellectual Property Laws.md",
+    "retrieved_sources": [
+      "Technology & Intellectual Property Laws.md",
+      "Family_laws.md",
+      "Family_laws.md",
+      "Property & Real Estate Laws.md"
+    ],
+    "rank": 1,
+    "answer": "The **Patents Act, 1970** protects the new drug formula, while the **Trade Marks Act, 1999** protects the brand name.",
+    "reference": "The Patents Act, 1970 protects the drug formula as an invention. The Trade Marks Act, 1999 protects the brand name as a trademark. These are two separate forms of IP protection.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the Patents Act, 1970 for the drug formula and the Trade Marks Act, 1999 for the brand name, matching the reference and supported by the retrieved context, with no hallucinated facts."
+    }
+  },
+  "Q29": {
+    "id": "Q29",
+    "type": "unanswerable",
+    "question": "What is the punishment for theft under Section 379 of the Indian Penal Code?",
+    "expected_source": null,
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "legal_glossary.md",
+      "indemnity_clause.md",
+      "Property & Real Estate Laws.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "I don't know based on the provided legal documents.",
+    "refused": 1
+  },
+  "Q30": {
+    "id": "Q30",
+    "type": "unanswerable",
+    "question": "What is the current GST rate on restaurant food in India?",
+    "expected_source": null,
+    "retrieved_sources": [
+      "Family_laws.md",
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "I don't know based on the provided legal documents.",
+    "refused": 1
+  },
+  "Q31": {
+    "id": "Q31",
+    "type": "unanswerable",
+    "question": "Who is the current Chief Justice of India?",
+    "expected_source": null,
+    "retrieved_sources": [
+      "jurisdiction_clause.md",
+      "Corporate & Financial Laws.md",
+      "Family_laws.md",
+      "Family_laws.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "I don't know based on the provided legal documents.",
+    "refused": 1
+  },
+  "Q32": {
+    "id": "Q32",
+    "type": "unanswerable",
+    "question": "What are the GDPR rules that apply to Indian businesses?",
+    "expected_source": null,
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "contract_law_basics.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "I don't know based on the provided legal documents.",
+    "refused": 1
+  },
+  "Q33": {
+    "id": "Q33",
+    "type": "unanswerable",
+    "question": "What is the procedure for filing a criminal FIR in India?",
+    "expected_source": null,
+    "retrieved_sources": [
+      "jurisdiction_clause.md",
+      "Family_laws.md",
+      "Corporate & Financial Laws.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 0,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "I don't know based on the provided legal documents.",
+    "refused": 1
+  },
+  "Q34": {
+    "id": "Q34",
+    "type": "scenario",
+    "question": "Two parties have a contract dispute. The contract has both an indemnity clause and a jurisdiction clause. The indemnified party wants to sue in a different city than what the contract specifies. Which clause controls where they can sue?",
+    "expected_source": "jurisdiction_clause.md",
+    "retrieved_sources": [
+      "jurisdiction_clause.md",
+      "indemnity_clause.md",
+      "legal_glossary.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 1,
+    "answer": "The jurisdiction clause controls where the indemnified party may bring a suit. The indemnity clause deals with compensation, not the forum for litigation.",
+    "reference": "The jurisdiction clause controls where the dispute must be brought. Even if the indemnity clause entitles a party to compensation, the jurisdiction clause determines which court has authority to hear the case.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly states that the jurisdiction clause governs the forum, matching the reference answer."
+    }
+  },
+  "Q35": {
+    "id": "Q35",
+    "type": "scenario",
+    "question": "A party invokes force majeure due to a government lockdown. The other party argues the contract's indemnity clause still makes them liable for losses. Which argument is stronger and why?",
+    "expected_source": "force_majeure_clause.md",
+    "retrieved_sources": [
+      "indemnity_clause.md",
+      "force_majeure_clause.md",
+      "legal_glossary.md",
+      "termination_clause.md"
+    ],
+    "rank": 2,
+    "answer": "I don't know based on the provided legal documents.",
+    "reference": "The force majeure argument is likely stronger if the lockdown is a specified event under the clause, as it excuses performance for events beyond a party's control. However, the outcome depends on the exact wording of both clauses in the contract.",
+    "grades": {
+      "correct": 0,
+      "faithful": 0,
+      "hallucinated": 0,
+      "reason": "The AI answer does not address the question and does not match the reference answer."
+    }
+  },
+  "Q36": {
+    "id": "Q36",
+    "type": "scenario",
+    "question": "A small business has not been paying its employees minimum wages. Which specific law have they violated and what is its objective?",
+    "expected_source": "Labour & Employment Laws.md",
+    "retrieved_sources": [
+      "Labour & Employment Laws.md",
+      "Corporate & Financial Laws.md",
+      "Labour & Employment Laws.md",
+      "legal_glossary.md"
+    ],
+    "rank": 1,
+    "answer": "**Law Violated:** Minimum Wages Act, 1948  \n**Objective of the Act:** Fixes minimum wage rates for scheduled employments.",
+    "reference": "They have violated the Minimum Wages Act, 1948. Its objective is to fix minimum wage rates for scheduled employments to protect workers from exploitation.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identified the Minimum Wages Act, 1948 and its objective to fix minimum wage rates for scheduled employments, matching the reference and the retrieved context."
+    }
+  },
+  "Q37": {
+    "id": "Q37",
+    "type": "scenario",
+    "question": "A company's securities are being traded unfairly on the stock market. Which law and authority regulates this in India?",
+    "expected_source": "Corporate & Financial Laws.md",
+    "retrieved_sources": [
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "Corporate & Financial Laws.md",
+      "jurisdiction_clause.md"
+    ],
+    "rank": 2,
+    "answer": "The regulation of unfair trading of a company\u2019s securities on the Indian stock market is governed by the **SEBI Act, 1992**, and the authority that enforces it is the **Securities and Exchange Board of India (SEBI)**.",
+    "reference": "The SEBI Act, 1992 regulates this. SEBI (Securities and Exchange Board of India) protects investor interests and has powers of registration, regulation, investigation, and penalties over securities markets.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly identifies the SEBI Act, 1992 and SEBI as the regulating law and authority, matching the reference and supported by the context."
+    }
+  },
+  "Q38": {
+    "id": "Q38",
+    "type": "scenario",
+    "question": "A person buys a flat from a builder but the builder charges stamp duty on a lower value to save money. Which law is violated?",
+    "expected_source": "Property & Real Estate Laws.md",
+    "retrieved_sources": [
+      "Property & Real Estate Laws.md",
+      "indemnity_clause.md",
+      "Labour & Employment Laws.md",
+      "legal_glossary.md"
+    ],
+    "rank": 1,
+    "answer": "The builder\u2019s practice of charging stamp duty on a lower value than the actual consideration violates the **Stamp Act, 1899**.",
+    "reference": "The Stamp Act, 1899 is violated. It imposes stamp duty on instruments including property transactions. Understating the value to pay lower stamp duty is a violation of this law.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI correctly identifies the Stamp Act, 1899 as the violated law, matching the reference answer."
+    }
+  },
+  "Q39": {
+    "id": "Q39",
+    "type": "reasoning",
+    "question": "Can an oral contract be valid in India, or must all contracts be in writing?",
+    "expected_source": "contract_law_basics.md",
+    "retrieved_sources": [
+      "contract_law_basics.md",
+      "indemnity_clause.md",
+      "force_majeure_clause.md",
+      "jurisdiction_clause.md"
+    ],
+    "rank": 1,
+    "answer": "Yes. Under Indian law, a contract can be either written or oral, unless a particular statute expressly requires a contract to be in writing.",
+    "reference": "Contracts can be written or oral under Indian law, unless a specific law requires them to be in writing. So an oral contract can be valid as long as all essential elements are present.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer correctly states that oral contracts are valid under Indian law unless a specific statute requires writing, matching the reference and context."
+    }
+  },
+  "Q40": {
+    "id": "Q40",
+    "type": "reasoning",
+    "question": "What is the legal meaning of breach according to the legal glossary, and how does it relate to termination of a contract?",
+    "expected_source": "legal_glossary.md",
+    "retrieved_sources": [
+      "legal_glossary.md",
+      "termination_clause.md",
+      "indemnity_clause.md",
+      "force_majeure_clause.md"
+    ],
+    "rank": 1,
+    "answer": "**Breach** (as defined in the legal glossary) is a *failure to perform contractual obligations*.\n\nIn the context of a contract, a breach is one of the grounds that can lead to **termination**. The termination clause states that a contract may end \u201cdue to \u2026 breach,\u201d meaning that if one party fails to fulfill its contractual duties, the other party may lawfully terminate the agreement.",
+    "reference": "Breach means failure to perform contractual obligations. Under the termination clause, breach is one of the grounds on which a contract may be terminated.",
+    "grades": {
+      "correct": 1,
+      "faithful": 1,
+      "hallucinated": 0,
+      "reason": "The AI answer accurately reflects the definition of breach and its role as a ground for termination, matching the reference and supported by the provided context."
+    }
+  }
+}

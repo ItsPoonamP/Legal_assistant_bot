@@ -1,187 +1,108 @@
-"""
-evaluate.py - Real RAG evaluation for Legal_assistant_bot
-Retrieval (FAISS) + generation (Groq) + LLM-judge scoring.
-Rate-limit safe: retries on 429 and resumes from eval_cache.json.
+"""Evaluate the same retriever and prompt the app uses.
 
-Run:  python evaluate.py
-Fresh start: delete eval_cache.json
+Usage: python evaluate.py [dense|hybrid|rerank]   (default: rerank)
 """
-import warnings
-warnings.filterwarnings("ignore")
-
-import os, json, time, re
+import hashlib
+import json
+import os
+import re
+import sys
+import time
 from pathlib import Path
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
+import query
 
-K         = 4
-DB_DIR    = "faiss_index"
-MODEL     = "openai/gpt-oss-20b"
-QUESTIONS = "eval_questions.json"
-CACHE     = "eval_cache.json"
-PAUSE     = 8        # seconds between questions (keeps under 8000 TPM)
-
-questions = json.loads(Path(QUESTIONS).read_text(encoding="utf-8"))
-print(f"Loaded {len(questions)} questions")
-
-cache = json.loads(Path(CACHE).read_text(encoding="utf-8")) if Path(CACHE).exists() else {}
-if cache:
-    print(f"Resuming: {len(cache)} questions already done")
-
-print("Loading FAISS index...")
-from langchain_community.vectorstores import FAISS
-from langchain_community.embeddings import HuggingFaceEmbeddings
-embeddings  = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
-vectorstore = FAISS.load_local(DB_DIR, embeddings, allow_dangerous_deserialization=True)
-retriever   = vectorstore.as_retriever(search_kwargs={"k": K})
-
-groq_key = os.environ.get("GROQ_API_KEY", "")
-if not groq_key:
-    raise SystemExit("GROQ_API_KEY not set in .env")
-from langchain_groq import ChatGroq
-llm = ChatGroq(model_name=MODEL, temperature=0, api_key=groq_key)
-print(f"Ready ({MODEL})\n")
-
-RAG_PROMPT = """You are a legal research assistant for Indian law.
-Answer ONLY from the provided legal context below.
-If the answer is not in the context, say exactly: "I don't know based on the provided legal documents."
-Do not make up information. Do not give legal advice.
-
-Legal Context:
-{context}
-
-Question: {question}
-
-Answer:"""
-
+MODES = {"dense": (False, False), "hybrid": (True, False), "rerank": (True, True)}
 JUDGE_PROMPT = """You are evaluating an AI legal assistant's answer.
 
 Question: {question}
-Reference Answer: {reference}
-AI Answer: {answer}
-Retrieved Context: {context}
+Reference answer: {reference}
+AI answer: {answer}
+Retrieved context:
+{context}
 
-Reply ONLY with valid JSON, no extra text:
-{{"correct": <1 if AI answer matches the reference in substance else 0>,
- "faithful": <1 if every claim in the AI answer is supported by the retrieved context else 0>,
- "hallucinated": <1 if the AI stated facts not in the context else 0>,
- "reason": "<one sentence>"}}"""
+Reply ONLY with JSON:
+{{"correct": 0 or 1, "faithful": 0 or 1, "reason": "<one sentence>"}}
+correct = matches the reference in substance. faithful = every claim is supported by the context."""
 
-def call_llm(prompt, retries=8):
-    """Invoke the LLM, waiting out 429 rate limits."""
-    for attempt in range(retries):
+
+def call(model, prompt, retries=8):
+    for _ in range(retries):
         try:
-            return llm.invoke(prompt).content.strip()
+            return query.get_llm(model).invoke(prompt).content.strip()
         except Exception as e:
-            msg = str(e)
-            if "429" in msg or "rate_limit" in msg.lower():
-                m = re.search(r"try again in ([\d.]+)s", msg)
-                wait = float(m.group(1)) + 2 if m else 15
-                print(f"   rate limit, waiting {wait:.0f}s...")
-                time.sleep(wait)
-            else:
+            if "429" not in str(e) and "rate_limit" not in str(e).lower():
                 raise
+            wait = re.search(r"try again in ([\d.]+)s", str(e))
+            time.sleep(float(wait.group(1)) + 2 if wait else 30)
     raise RuntimeError("Too many rate-limit retries")
 
-def chunk_hit(docs, exp_src, must):
-    if not exp_src:
-        return 0
+
+def norm(name):
+    """Match filenames despite differences such as '&', spaces and underscores."""
+    name = name.replace("Intellectual Property", "IP")
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def chunk_rank(docs, source, must):
     for rank, d in enumerate(docs, 1):
-        src = Path(d.metadata.get("source", "")).name.lower()
-        if src == exp_src.lower() and (not must or must.lower() in d.page_content.lower()):
+        if (norm(query.describe(d)["source"]) == norm(source)
+                and (must or "").lower() in d.page_content.lower()):
             return rank
     return 0
 
-def is_refusal(a):
-    a = a.lower()
-    return any(t in a for t in ["i don't know", "i do not know", "cannot find",
-                                "not found", "based on the provided legal documents"])
 
-def tick(x): return "OK" if x else "X "
+def main(mode):
+    questions = json.loads(Path("eval_questions.json").read_text(encoding="utf-8"))
+    have = {norm(p.name) for p in Path("data").rglob("*.md")}
+    questions = [q for q in questions
+                 if not q.get("expected_source") or norm(q["expected_source"]) in have]
+    print(f"Evaluating {len(questions)} questions covered by local data")
+    retriever = query.get_retriever(*MODES[mode])
+    if mode == "rerank" and retriever.reranker is None:
+        raise SystemExit("Reranker did not load, so this run would be mislabelled.")
+    judge = os.getenv("JUDGE_MODEL", query.MODEL)
 
-print(f"{'ID':<5} {'Type':<12} {'Retr':<5} {'Corr':<5} {'Faith':<6} {'NoHall':<6}")
-print("-" * 50)
+    # A new cache whenever the prompt, models, index or questions change.
+    key = hashlib.md5((query.PROMPT + JUDGE_PROMPT + query.MODEL + judge
+                       + json.dumps(questions)).encode()
+                      + Path(query.DB_DIR, "index.faiss").read_bytes()).hexdigest()[:8]
+    cache_file = Path(f"eval_cache_{mode}_{key}.json")
+    cache = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {}
 
-for q in questions:
-    qid = q["id"]
-    if qid in cache:
-        r = cache[qid]
-    else:
-        docs   = retriever.invoke(q["question"])
-        rank   = chunk_hit(docs, q.get("expected_source"), q.get("must_contain"))
-        answer = call_llm(RAG_PROMPT.format(
-            context="\n\n---\n\n".join(d.page_content for d in docs),
-            question=q["question"]))
-        r = {"id": qid, "type": q["type"], "question": q["question"],
-             "expected_source": q.get("expected_source"),
-             "retrieved_sources": [Path(d.metadata.get("source", "")).name for d in docs],
-             "rank": rank, "answer": answer, "reference": q.get("reference_answer", "")}
-        if q.get("expected_source") is None:
-            r["refused"] = 1 if is_refusal(answer) else 0
-        else:
-            ctx = "\n\n".join(d.page_content for d in docs)[:2000]
-            raw = call_llm(JUDGE_PROMPT.format(question=q["question"],
-                           reference=r["reference"], answer=answer, context=ctx))
-            raw = raw.replace("```json", "").replace("```", "").strip()
+    for q in questions:
+        if q["id"] in cache:
+            continue
+        docs = retriever.retrieve(q["question"])
+        reply = call(query.MODEL, query.build_prompt(q["question"], docs))
+        r = {"id": q["id"], "source": q.get("expected_source"), "answer": reply}
+        if r["source"]:
+            r["rank"] = chunk_rank(docs, r["source"], q.get("must_contain"))
+            raw = call(judge, JUDGE_PROMPT.format(
+                question=q["question"], reference=q.get("reference_answer", ""),
+                answer=reply, context=query.format_context(docs)))
             try:
-                r["grades"] = json.loads(raw)
-            except Exception:
-                r["grades"] = {"correct": 0, "faithful": 0, "hallucinated": 1,
-                               "reason": "judge output unparseable"}
-        cache[qid] = r
-        Path(CACHE).write_text(json.dumps(cache, indent=2), encoding="utf-8")
-        time.sleep(PAUSE)
+                r["grades"] = json.loads(re.search(r"\{.*\}", raw, re.S).group())
+            except (AttributeError, ValueError):
+                print(f"{q['id']}: unreadable judge output, rerun to retry")
+                continue
+        else:
+            r["refused"] = query.REFUSAL.lower() in reply.lower().replace("’", "'")
+        cache[q["id"]] = r
+        cache_file.write_text(json.dumps(cache, indent=2), encoding="utf-8")
+        print(q["id"], "done")
+        time.sleep(8)
 
-    if r["expected_source"] is None:
-        print(f"{qid:<5} {r['type']:<12} refusal={'OK' if r['refused'] else 'X '}")
-    else:
-        g = r["grades"]
-        print(f"{qid:<5} {r['type']:<12} {tick(r['rank']>0):<5} {tick(g.get('correct')):<5} "
-              f"{tick(g.get('faithful')):<6} {tick(not g.get('hallucinated')):<6}")
+    ans = [r for r in cache.values() if r["source"]]
+    out = [r for r in cache.values() if not r["source"]]
+    n = len(ans) or 1
+    print(f"\nMode: {mode} | scored {len(cache)}/{len(questions)}")
+    print(f"Hit-rate@{query.TOP_K}   {sum(r['rank'] > 0 for r in ans) / n:.1%}")
+    print(f"MRR@{query.TOP_K}        {sum(1 / r['rank'] for r in ans if r['rank']) / n:.3f}")
+    print(f"Correctness  {sum(r['grades'].get('correct', 0) for r in ans) / n:.1%}")
+    print(f"Faithfulness {sum(r['grades'].get('faithful', 0) for r in ans) / n:.1%}")
+    print(f"Refusals     {sum(r['refused'] for r in out)}/{len(out)}")
 
-# ---------------- summary ----------------
-res  = [cache[q["id"]] for q in questions]
-ans  = [r for r in res if r["expected_source"]]
-una  = [r for r in res if not r["expected_source"]]
-n, u = len(ans), len(una)
 
-hit  = sum(1 for r in ans if r["rank"] > 0)
-mrr  = sum(1 / r["rank"] for r in ans if r["rank"] > 0) / n
-cor  = sum(r["grades"].get("correct", 0) for r in ans)
-fai  = sum(r["grades"].get("faithful", 0) for r in ans)
-nh   = sum(1 - r["grades"].get("hallucinated", 0) for r in ans)
-ref  = sum(r["refused"] for r in una)
-
-print("\n" + "=" * 50)
-print("EVALUATION RESULTS")
-print("=" * 50)
-print(f"Answerable: {n}   Unanswerable: {u}\n")
-print(f"Hit-rate@{K}          {hit/n:.1%}  ({hit}/{n})")
-print(f"MRR@{K}               {mrr:.3f}")
-print(f"Correctness         {cor/n:.1%}  ({cor}/{n})")
-print(f"Faithfulness        {fai/n:.1%}  ({fai}/{n})")
-print(f"Hallucination-free  {nh/n:.1%}  ({nh}/{n})")
-print(f"Refusal accuracy    {ref/u:.1%}  ({ref}/{u})")
-
-print("\nPer type:")
-for t in sorted(set(r["type"] for r in ans)):
-    tr = [r for r in ans if r["type"] == t]
-    print(f"  {t:<12} n={len(tr):<3} retrieval={sum(1 for r in tr if r['rank']>0)/len(tr):.0%}  "
-          f"correct={sum(r['grades'].get('correct',0) for r in tr)/len(tr):.0%}  "
-          f"faithful={sum(r['grades'].get('faithful',0) for r in tr)/len(tr):.0%}")
-
-bad = [r for r in ans if r["rank"] == 0 or not r["grades"].get("correct")
-       or not r["grades"].get("faithful")]
-if bad:
-    print(f"\nFailures to inspect ({len(bad)}):")
-    for r in bad:
-        print(f"  [{r['id']}] {r['question'][:90]}")
-        print(f"      answer: {r['answer'][:150]}")
-        print(f"      judge : {r['grades'].get('reason','')}")
-
-Path("eval_results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
-print("\nSaved eval_results.json")
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "rerank")
