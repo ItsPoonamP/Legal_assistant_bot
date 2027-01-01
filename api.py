@@ -57,3 +57,7 @@ def chat(req: ChatRequest):
     log.info("chat latency=%.2fs sources=%s", time.perf_counter() - start,
              [s["source"] for s in result["sources"]])
     return result
+
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
