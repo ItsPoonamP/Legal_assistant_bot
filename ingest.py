@@ -1,61 +1,38 @@
-import os
-import pickle
-from dotenv import load_dotenv
-from langchain_community.document_loaders import DirectoryLoader, TextLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.vectorstores import FAISS
+"""Build the FAISS index with section-aware chunks. Run after changing data/."""
+from pathlib import Path
 
-load_dotenv()
+from langchain_core.documents import Document
+from langchain_text_splitters import MarkdownHeaderTextSplitter, RecursiveCharacterTextSplitter
 
-DATA_DIR = "data"
+DATA_DIR = Path("data")
 DB_DIR = "faiss_index"
 
-# Load markdown files
-loader = DirectoryLoader(
-    DATA_DIR,
-    glob="**/*.md",
-    loader_cls=TextLoader,
-    loader_kwargs={"encoding": "utf-8"}
-)
-documents = loader.load()
-print(f"📄 Documents loaded: {len(documents)}")
 
-if not documents:
-    raise ValueError("❌ No markdown files found in data/")
+def split_markdown(text: str, source: str) -> list[Document]:
+    by_header = MarkdownHeaderTextSplitter(
+        [("#", "title"), ("##", "h2"), ("###", "h3")], strip_headers=True)
+    by_size = RecursiveCharacterTextSplitter(chunk_size=900, chunk_overlap=150)
+    chunks = []
+    for part in by_size.split_documents(by_header.split_text(text)):
+        section = " > ".join(part.metadata[k] for k in ("title", "h2", "h3") if k in part.metadata)
+        # The heading path goes into the text so that search can match on it.
+        chunks.append(Document(page_content=f"{section}\n{part.page_content}".strip(),
+                               metadata={"source": source, "section": section}))
+    return chunks
 
-# Tag each document with category based on filename
-for doc in documents:
-    filename = doc.metadata.get("source", "").lower()
-    if "contract" in filename:
-        doc.metadata["category"] = "contract_law"
-    elif "criminal" in filename or "ipc" in filename:
-        doc.metadata["category"] = "criminal_law"
-    elif "ip" in filename or "patent" in filename:
-        doc.metadata["category"] = "ip_law"
-    else:
-        doc.metadata["category"] = "general"
 
-# Split documents
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1000,
-    chunk_overlap=200,
-    separators=["\n\n", "\n", ".", " "]
-)
-chunks = text_splitter.split_documents(documents)
-print(f"✂️ Chunks created: {len(chunks)}")
+def main():
+    from langchain_community.embeddings import HuggingFaceEmbeddings
+    from langchain_community.vectorstores import FAISS
 
-# Save chunks for BM25
-with open("bm25_chunks.pkl", "wb") as f:
-    pickle.dump(chunks, f)
-print("✅ BM25 chunks saved")
+    chunks = [c for path in sorted(DATA_DIR.rglob("*.md"))
+              for c in split_markdown(path.read_text(encoding="utf-8"), path.name)]
+    if not chunks:
+        raise ValueError("No markdown files found in data/")
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    FAISS.from_documents(chunks, embeddings).save_local(DB_DIR)
+    print(f"Indexed {len(chunks)} chunks")
 
-# Embeddings
-embeddings = HuggingFaceEmbeddings(
-    model_name="sentence-transformers/all-MiniLM-L6-v2"
-)
 
-# Create and save FAISS index
-vectorstore = FAISS.from_documents(chunks, embeddings)
-vectorstore.save_local(DB_DIR)
-print("✅ FAISS index created successfully")
+if __name__ == "__main__":
+    main()
