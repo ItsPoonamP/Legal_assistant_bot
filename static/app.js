@@ -14,4 +14,15 @@ form.addEventListener("submit", async (event) => {
   const data = await response.json();
   console.log(data);
   answerBox.textContent = data.answer || data.detail;
+  (data.sources || []).forEach((item, index) => {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    const text = document.createElement("p");
+
+    summary.textContent = `[${index + 1}] ${item.section || item.source}`;
+    text.textContent = item.text;
+
+    details.append(summary, text);
+    answerBox.append(details);
+  });  
 });
